@@ -17,7 +17,7 @@ A double-clickable launcher is at `scripts/launch.command`. Copy it to your Desk
 
 ## How it works
 
-- **Shots.** Each chat is a shot with its own references, story context, and prompt versions. Switch shots in the header dropdown. **New** starts a shot as a copy of the current one's references and context, so the next scene in the same story needs no re-upload. **Rename** names a shot.
+- **Shots.** Each chat is a shot with its own references, story context, and prompt versions. Switch shots in the header dropdown. **New** asks what to reuse from the current shot: references, context, or neither. Both are checked by default, so the next scene in the same story needs no re-upload. **Rename** names a shot.
 - **References** go in the left rail. Drop images, videos, or audio. Give each one a name. The name becomes the subject in the prompt, and the app numbers them `@Image 1`, `@Video 1`, `@Audio 1` in list order, which is the order you upload them to Seedance.
 - **Context** is the second tab in the left rail. Paste or load a `.txt` or `.md` file with the bigger picture: logline, character bios and relationships, visual language, dialogue conventions. It goes out with the first message of the shot and again whenever you change it. The model treats it as background facts; the scene you describe always wins on conflict.
 - **Chat** in the middle. Describe the shot. After a generation, paste a frame from the result and say what went wrong. The model revises the prompt and keeps what worked.

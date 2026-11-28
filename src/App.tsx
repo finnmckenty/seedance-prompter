@@ -2,7 +2,8 @@ import type Anthropic from '@anthropic-ai/sdk'
 import { useMemo, useRef, useState } from 'react'
 import { Chat, type Streaming } from './components/Chat'
 import { Composer, mentionText } from './components/Composer'
-import { Gear, Plus, Trash } from './components/Icons'
+import { Gear, Trash } from './components/Icons'
+import { NewShotMenu } from './components/NewShotMenu'
 import { PromptPanel, type PromptVersion } from './components/PromptPanel'
 import { ReferenceRail } from './components/ReferenceRail'
 import { SettingsDialog } from './components/SettingsDialog'
@@ -202,9 +203,14 @@ export default function App() {
               </option>
             ))}
           </select>
-          <button type="button" className="btn btn-ghost" onClick={() => dispatch({ type: 'newConversation' })} title="New shot (copies this shot's references and context)">
-            <Plus /> New
-          </button>
+          <NewShotMenu
+            referenceCount={conversation.references.length}
+            hasContext={conversation.context.text.trim() !== ''}
+            onCreate={(copy) => {
+              dispatch({ type: 'newConversation', copy })
+              setError(null)
+            }}
+          />
           <button
             type="button"
             className="btn btn-ghost"

@@ -36,15 +36,21 @@ export function saveSettings(s: Settings) {
   }
 }
 
-export function newConversation(from?: Conversation): Conversation {
+/** Which parts of an existing shot a new shot reuses. */
+export interface CopyOptions {
+  references: boolean
+  context: boolean
+}
+
+export function newConversation(from?: Conversation, copy: CopyOptions = { references: false, context: false }): Conversation {
   const now = Date.now()
   return {
     id: uid(),
     title: 'New shot',
     createdAt: now,
     updatedAt: now,
-    references: from ? from.references.map((r) => ({ ...r, id: uid() })) : [],
-    context: from ? { ...from.context } : { text: '' },
+    references: from && copy.references ? from.references.map((r) => ({ ...r, id: uid() })) : [],
+    context: from && copy.context ? { ...from.context } : { text: '' },
     turns: [],
     sentRefIds: [],
     ledgerSignature: '',
@@ -58,7 +64,7 @@ export type Action =
   | { type: 'removeReference'; id: string }
   | { type: 'moveReference'; id: string; dir: -1 | 1 }
   | { type: 'setContext'; context: StoryContext }
-  | { type: 'newConversation' }
+  | { type: 'newConversation'; copy?: CopyOptions }
   | { type: 'selectConversation'; id: string }
   | { type: 'renameConversation'; id: string; title: string }
   | { type: 'deleteConversation'; id: string }
@@ -94,7 +100,7 @@ function reducer(state: PersistedData, action: Action): PersistedData {
       return updateActive(state, (c) => ({ ...c, context: action.context }))
     case 'newConversation': {
       const current = state.conversations.find((c) => c.id === state.activeConversationId)
-      const c = newConversation(current)
+      const c = newConversation(current, action.copy)
       return { ...state, conversations: [c, ...state.conversations], activeConversationId: c.id }
     }
     case 'selectConversation':
